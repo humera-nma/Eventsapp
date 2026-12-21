@@ -1,0 +1,48 @@
+# Minimal Supabase CLI config. Settings not listed here use the CLI defaults.
+# If `supabase start` rejects this file, run `npx supabase init` and keep the
+# migrations and seed.sql in this folder.
+project_id = "events-app"
+
+[auth]
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/auth/callback"]
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false
+otp_length = 6
+otp_expiry = 3600
+
+# Emails include the 6-digit code as well as the link.
+[auth.email.template.magic_link]
+subject = "Your sign-in code"
+content_path = "./supabase/templates/magic_link.html"
+
+[auth.email.template.confirmation]
+subject = "Your sign-up code"
+content_path = "./supabase/templates/confirmation.html"
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+# Own port range (553xx) so this project can run alongside other local Supabase projects.
+[api]
+port = 55321
+
+[db]
+port = 55322
+shadow_port = 55320
+
+[db.pooler]
+port = 55329
+
+[studio]
+port = 55323
+
+[local_smtp]
+port = 55324
+
+[analytics]
+enabled = false
+port = 55327

@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* Placeholder brand tokens, matching the mockup. Swap these once you have a name and look. */
+@theme {
+  --color-ink: #1c1b22;
+  --color-ground: #f6f4f0;
+  --color-line: #e7e3da;
+  --color-muted: #5e5a66;
+  --color-accent: #b4401f;
+  --color-accent-dark: #8f3218;
+  --color-accent-soft: #fce9e2;
+  --color-teal: #0f6b63;
+  --color-teal-soft: #e3f1ef;
+  --color-amber-soft: #fff4d6;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-ground);
+    color: var(--color-ink);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  a {
+    color: var(--color-accent);
+  }
+}
+
+/* Shared form and button look. In the components layer so utilities can override. */
+@layer components {
+  .field {
+    @apply min-h-11 w-full rounded-xl border border-[#d9d5cc] bg-white px-3 text-[15px];
+  }
+  textarea.field {
+    @apply py-2.5 leading-relaxed;
+  }
+  .btn-primary,
+  .btn-dark,
+  .btn-secondary {
+    @apply inline-flex min-h-11 items-center justify-center rounded-xl px-4 text-sm font-semibold no-underline disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-accent text-white hover:bg-accent-dark;
+  }
+  .btn-dark {
+    @apply bg-ink text-white;
+  }
+  .btn-secondary {
+    @apply border border-[#d9d5cc] bg-white text-ink;
+  }
+  .card {
+    @apply rounded-2xl bg-white p-4;
+  }
+  .label {
+    @apply flex flex-col gap-1.5 text-sm font-semibold;
+  }
+}
